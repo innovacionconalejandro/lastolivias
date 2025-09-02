@@ -4,16 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seguros y Fianzas Tolivia - Protección para tu Familia y Patrimonio</title>
+    <link rel="icon" type="image/x-icon" href="https://i.imgur.com/vjwtHGI.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --color-primary: #1a365d;
-            --color-secondary: #af4c0f;
-            --color-accent: #ffbd59;
-            --color-accent-light: #ffde59;
-            --color-dark: #545454;
-            --color-light: #d9d9d9;
+            --color-teal: #0a7484;
+            --color-navy: #173547;
+            --color-oro: #d6ab4c;
+            --color-coral: #ed6d3d;
+            --color-brisa: #57a0af;
             --color-white: #ffffff;
+            --color-light: #f8fafb;
+            --color-dark: #333333;
             --font-heading: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             --font-body: 'Helvetica Neue', Arial, sans-serif;
         }
@@ -28,7 +30,7 @@
             font-family: var(--font-body);
             line-height: 1.6;
             color: var(--color-dark);
-            background-color: #f9f9f9;
+            background-color: var(--color-light);
         }
         
         .container {
@@ -40,8 +42,8 @@
         
         /* Header Styles */
         header {
-            background: linear-gradient(135deg, var(--color-primary) 0%, #2a4a7f 100%);
-            color: var(--color-white);
+            background: var(--color-white);
+            color: var(--color-navy);
             padding: 15px 0;
             position: sticky;
             top: 0;
@@ -62,17 +64,14 @@
         }
         
         .logo-img {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(45deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 24px;
-            color: var(--color-primary);
-            border: 2px solid var(--color-accent-light);
+            width: 70px;
+            height: 70px;
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
         
         .logo-text {
@@ -82,10 +81,13 @@
         .logo-text h1 {
             font-size: 24px;
             line-height: 1.2;
+            color: var(--color-navy);
+            font-weight: 700;
         }
         
         .logo-text span {
-            color: var(--color-accent);
+            color: var(--color-teal);
+            font-weight: bold;
         }
         
         .nav-links {
@@ -94,33 +96,52 @@
         }
         
         .nav-links a {
-            color: var(--color-white);
+            color: var(--color-navy);
             text-decoration: none;
             font-weight: 500;
             transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--color-coral);
+            transition: width 0.3s;
         }
         
         .nav-links a:hover {
-            color: var(--color-accent);
+            color: var(--color-teal);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
         }
         
         .cta-button {
-            background-color: var(--color-secondary);
+            background-color: var(--color-coral);
             color: white;
-            padding: 10px 25px;
+            padding: 12px 25px;
             border-radius: 30px;
             text-decoration: none;
             font-weight: bold;
-            transition: background-color 0.3s;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(237, 109, 61, 0.2);
         }
         
         .cta-button:hover {
-            background-color: #d14b15;
+            background-color: #e05a2d;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(237, 109, 61, 0.3);
         }
         
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background: linear-gradient(rgba(23, 53, 71, 0.85), rgba(23, 53, 71, 0.9)), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
             color: var(--color-white);
@@ -137,6 +158,7 @@
             font-size: 3rem;
             margin-bottom: 20px;
             font-family: var(--font-heading);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
         
         .hero p {
@@ -155,24 +177,26 @@
         }
         
         .btn-primary {
-            background-color: var(--color-secondary);
+            background-color: var(--color-coral);
             color: white;
-            padding: 12px 30px;
+            padding: 15px 35px;
             border-radius: 30px;
             text-decoration: none;
             font-weight: bold;
             transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
         
         .btn-primary:hover {
-            background-color: #d14b15;
+            background-color: #e05a2d;
             transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
         }
         
         .btn-secondary {
             background-color: transparent;
             color: white;
-            padding: 12px 30px;
+            padding: 15px 35px;
             border-radius: 30px;
             text-decoration: none;
             font-weight: bold;
@@ -182,7 +206,7 @@
         
         .btn-secondary:hover {
             background-color: white;
-            color: var(--color-primary);
+            color: var(--color-navy);
         }
         
         /* Features Section */
@@ -199,14 +223,28 @@
         
         .section-title h2 {
             font-size: 2.5rem;
-            color: var(--color-primary);
+            color: var(--color-navy);
             margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: var(--color-coral);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
         }
         
         .section-title p {
             color: var(--color-dark);
             max-width: 700px;
-            margin: 0 auto;
+            margin: 20px auto 0;
+            font-size: 1.1rem;
         }
         
         .features-grid {
@@ -220,18 +258,20 @@
             border-radius: 10px;
             padding: 30px;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--color-teal);
         }
         
         .feature-card:hover {
             transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
         }
         
         .feature-icon {
             width: 70px;
             height: 70px;
-            background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+            background: linear-gradient(45deg, var(--color-teal), var(--color-brisa));
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -244,13 +284,13 @@
         .feature-card h3 {
             font-size: 1.5rem;
             margin-bottom: 15px;
-            color: var(--color-primary);
+            color: var(--color-navy);
         }
         
         /* Services Section */
         .services {
             padding: 80px 0;
-            background-color: #f5f7fa;
+            background-color: var(--color-light);
         }
         
         .services-grid {
@@ -263,17 +303,39 @@
             background: white;
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
         }
         
         .service-img {
             height: 200px;
-            background-color: var(--color-primary);
+            background-color: var(--color-teal);
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-size: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-img:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(10, 116, 132, 0.8), rgba(87, 160, 175, 0.8));
+        }
+        
+        .service-img i {
+            z-index: 1;
+            color: var(--color-oro);
         }
         
         .service-content {
@@ -283,7 +345,7 @@
         .service-content h3 {
             font-size: 1.5rem;
             margin-bottom: 15px;
-            color: var(--color-primary);
+            color: var(--color-navy);
         }
         
         .service-content ul {
@@ -299,16 +361,111 @@
         
         .service-content li:before {
             content: "✓";
-            color: var(--color-secondary);
+            color: var(--color-teal);
             position: absolute;
             left: 0;
             font-weight: bold;
         }
         
+        /* Team Section */
+        .team {
+            padding: 80px 0;
+            background-color: var(--color-white);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .team-img {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .team-member:hover .team-img img {
+            transform: scale(1.05);
+        }
+        
+        .team-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, var(--color-navy));
+            height: 50%;
+            opacity: 0.8;
+        }
+        
+        .team-info {
+            padding: 20px;
+        }
+        
+        .team-info h3 {
+            color: var(--color-navy);
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+        }
+        
+        .team-info p {
+            color: var(--color-teal);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .team-contact {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .team-contact a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--color-brisa);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .team-contact a:hover {
+            background: var(--color-teal);
+            transform: translateY(-3px);
+        }
+        
         /* Partners Section */
         .partners {
             padding: 80px 0;
-            background-color: var(--color-white);
+            background-color: var(--color-light);
             text-align: center;
         }
         
@@ -328,7 +485,12 @@
             padding: 15px;
             background: white;
             border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .partner-logo:hover {
+            transform: scale(1.05);
         }
         
         .partner-logo img {
@@ -339,7 +501,7 @@
         /* Recommendations Section */
         .recommendations {
             padding: 80px 0;
-            background: linear-gradient(135deg, var(--color-primary) 0%, #2a4a7f 100%);
+            background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-brisa) 100%);
             color: var(--color-white);
         }
         
@@ -363,6 +525,7 @@
             padding: 30px;
             backdrop-filter: blur(10px);
             transition: transform 0.3s;
+            border-left: 4px solid var(--color-oro);
         }
         
         .recommendation-card:hover {
@@ -375,11 +538,12 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            color: var(--color-oro);
         }
         
         /* Footer */
         footer {
-            background-color: var(--color-dark);
+            background-color: var(--color-navy);
             color: var(--color-light);
             padding: 60px 0 30px;
         }
@@ -395,6 +559,18 @@
             color: var(--color-white);
             margin-bottom: 20px;
             font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--color-oro);
+            bottom: 0;
+            left: 0;
         }
         
         .footer-col p, .footer-col a {
@@ -406,7 +582,7 @@
         }
         
         .footer-col a:hover {
-            color: var(--color-accent);
+            color: var(--color-oro);
         }
         
         .social-links {
@@ -427,13 +603,14 @@
         }
         
         .social-links a:hover {
-            background: var(--color-secondary);
+            background: var(--color-teal);
         }
         
         .copyright {
             text-align: center;
             padding-top: 30px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-brisa);
         }
         
         /* Responsive Design */
@@ -457,7 +634,7 @@
                 align-items: center;
             }
             
-            .features-grid, .services-grid, .recommendations-grid {
+            .features-grid, .services-grid, .recommendations-grid, .team-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -468,7 +645,9 @@
     <header>
         <div class="container header-container">
             <div class="logo">
-                <div class="logo-img">ST</div>
+                <div class="logo-img">
+                    <img src="https://i.imgur.com/UqCx2RS.png" alt="Seguros y Fianzas Tolivia">
+                </div>
                 <div class="logo-text">
                     <h1>SEGUROS Y FIANZAS <span>TOLIVIA</span></h1>
                 </div>
@@ -476,8 +655,9 @@
             
             <nav class="nav-links">
                 <a href="#services">Servicios</a>
-                <a href="#about">Nosotros</a>
+                <a href="#team">Nuestro Equipo</a>
                 <a href="#partners">Aliados</a>
+                <a href="#recommendations">Recursos</a>
                 <a href="#contact">Contacto</a>
             </nav>
             
@@ -551,7 +731,7 @@
             
             <div class="services-grid">
                 <div class="service-card">
-                    <div class="service-img" style="background-color: #1a365d;">
+                    <div class="service-img">
                         <i class="fas fa-user-friends"></i>
                     </div>
                     <div class="service-content">
@@ -567,7 +747,7 @@
                 </div>
                 
                 <div class="service-card">
-                    <div class="service-img" style="background-color: #af4c0f;">
+                    <div class="service-img">
                         <i class="fas fa-home"></i>
                     </div>
                     <div class="service-content">
@@ -583,7 +763,7 @@
                 </div>
                 
                 <div class="service-card">
-                    <div class="service-img" style="background-color: #545454;">
+                    <div class="service-img">
                         <i class="fas fa-handshake"></i>
                     </div>
                     <div class="service-content">
@@ -595,6 +775,52 @@
                             <li>Fianzas Administrativas</li>
                             <li>Fianzas Crediticias</li>
                         </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestro Equipo</h2>
+                <p>Conoce al equipo profesional que está listo para ayudarte</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="https://i.imgur.com/KQeErNF.png" alt="Andrea Tolivia">
+                        <div class="team-overlay"></div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Andrea Tolivia</h3>
+                        <p>Especialista en Seguros</p>
+                        <p>Con más de 10 años de experiencia en el sector asegurador, Andrea se especializa en encontrar las mejores soluciones para la protección de familias y negocios.</p>
+                        <div class="team-contact">
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="https://i.imgur.com/4CMEDLa.png" alt="Michelle Tolivia">
+                        <div class="team-overlay"></div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Michelle Tolivia</h3>
+                        <p>Especialista en Fianzas</p>
+                        <p>Michelle cuenta con una amplia trayectoria en el área de fianzas y garantías, brindando asesoría experta a empresas y profesionales que necesitan cumplir con obligaciones contractuales.</p>
+                        <div class="team-contact">
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -630,7 +856,7 @@
     <section class="recommendations" id="recommendations">
         <div class="container">
             <div class="section-title">
-                <h2>Recomendaciones para Amigos y Aliados</h2>
+                <h2>Recursos para Nuestros Clientes</h2>
                 <p>Consejos prácticos para tu seguridad y la de tu familia</p>
             </div>
             
@@ -671,9 +897,9 @@
                 <div class="footer-col">
                     <h3>Enlaces rápidos</h3>
                     <a href="#services">Nuestros servicios</a>
+                    <a href="#team">Nuestro equipo</a>
                     <a href="#partners">Aseguradoras aliadas</a>
-                    <a href="#recommendations">Recomendaciones</a>
-                    <a href="#contact">Cotizar ahora</a>
+                    <a href="#recommendations">Recursos</a>
                 </div>
                 
                 <div class="footer-col">
