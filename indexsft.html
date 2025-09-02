@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguros y Fianzas Tolivia - Protección para tu Familia y Patrimonio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #1a365d;
+            --color-secondary: #af4c0f;
+            --color-accent: #ffbd59;
+            --color-accent-light: #ffde59;
+            --color-dark: #545454;
+            --color-light: #d9d9d9;
+            --color-white: #ffffff;
+            --font-heading: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-body: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--color-dark);
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2a4a7f 100%);
+            color: var(--color-white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            color: var(--color-primary);
+            border: 2px solid var(--color-accent-light);
+        }
+        
+        .logo-text {
+            font-family: var(--font-heading);
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            line-height: 1.2;
+        }
+        
+        .logo-text span {
+            color: var(--color-accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        .cta-button {
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #d14b15;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--color-white);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-family: var(--font-heading);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #d14b15;
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid white;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--color-primary);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--color-white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-family: var(--font-heading);
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--color-dark);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 28px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background-color: #f5f7fa;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-img {
+            height: 200px;
+            background-color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+        
+        .service-content ul {
+            list-style-type: none;
+            margin: 15px 0;
+        }
+        
+        .service-content li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .service-content li:before {
+            content: "✓";
+            color: var(--color-secondary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* Partners Section */
+        .partners {
+            padding: 80px 0;
+            background-color: var(--color-white);
+            text-align: center;
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            align-items: center;
+            margin-top: 50px;
+        }
+        
+        .partner-logo {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .partner-logo img {
+            max-width: 100%;
+            max-height: 70px;
+        }
+        
+        /* Recommendations Section */
+        .recommendations {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2a4a7f 100%);
+            color: var(--color-white);
+        }
+        
+        .recommendations .section-title h2 {
+            color: var(--color-white);
+        }
+        
+        .recommendations .section-title p {
+            color: var(--color-light);
+        }
+        
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .recommendation-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+        
+        .recommendation-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .recommendation-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            color: var(--color-white);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-col p, .footer-col a {
+            color: var(--color-light);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col a:hover {
+            color: var(--color-accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--color-secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid, .services-grid, .recommendations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">ST</div>
+                <div class="logo-text">
+                    <h1>SEGUROS Y FIANZAS <span>TOLIVIA</span></h1>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#services">Servicios</a>
+                <a href="#about">Nosotros</a>
+                <a href="#partners">Aliados</a>
+                <a href="#contact">Contacto</a>
+            </nav>
+            
+            <a href="#contact" class="cta-button">Cotizar ahora</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Protección para lo que más importa: Tu Familia y Tu Patrimonio</h2>
+            <p>En Seguros y Fianzas Tolivia, encontrarás asesoría experta, defensa de siniestros y el respaldo de las mejores aseguradoras con el trato humano que nos caracteriza.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn-primary">Nuestros servicios</a>
+                <a href="#contact" class="btn-secondary">Contactar ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>¿Por qué elegirnos?</h2>
+                <p>Somos una empresa familiar con valores de siempre: honestidad, confianza y compromiso</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Defensa de Siniestros</h3>
+                    <p>No solo vendemos pólizas; te asistimos y defendemos tus intereses ante cualquier eventualidad.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Asesoría Personalizada</h3>
+                    <p>Te acompañamos para encontrar la cobertura perfecta para ti, sin complicaciones.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Solidez y Respaldo</h3>
+                    <p>Trabajamos con las aseguradoras más sólidas y confiables del mercado.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Herencia Familiar</h3>
+                    <p>Un legado de honestidad, confianza y compromiso que nos define desde nuestros inicios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+                <p>Protección completa para todas las áreas de tu vida</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-color: #1a365d;">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Seguros de Personas</h3>
+                        <p>Protección para ti y tu familia ante cualquier imprevisto</p>
+                        <ul>
+                            <li>Seguro de Vida</li>
+                            <li>Gastos Médicos Mayores</li>
+                            <li>Accidentes Personales</li>
+                            <li>Plan de Retiro</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img" style="background-color: #af4c0f;">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Seguros de Patrimonio</h3>
+                        <p>Protección para tus bienes más preciados</p>
+                        <ul>
+                            <li>Seguro de Auto</li>
+                            <li>Seguro de Hogar</li>
+                            <li>Seguro para Condominio</li>
+                            <li>Protección de Negocios</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img" style="background-color: #545454;">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Fianzas y Garantías</h3>
+                        <p>Soluciones para cumplir con tus obligaciones</p>
+                        <ul>
+                            <li>Fianzas de Fidelidad</li>
+                            <li>Fianzas Judiciales</li>
+                            <li>Fianzas Administrativas</li>
+                            <li>Fianzas Crediticias</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners" id="partners">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Aliados</h2>
+                <p>Trabajamos con las aseguradoras más sólidas y confiables del mercado</p>
+            </div>
+            
+            <div class="partners-grid">
+                <div class="partner-logo">
+                    <img src="https://aseguate.com/imagenes/logofooter.png" alt="Aseguate">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://blog.elroble.com/hubfs/roblemed/icons/EL%20ROBLE-02.png" alt="El Roble Seguros">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://images.seeklogo.com/logo-png/12/2/seguros-universal-logo-png_seeklogo-124514.png" alt="Seguros Universal">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://logosnicas.com/wp-content/uploads/2022/08/assa_compania_de_seguros.png" alt="ASSA Seguros">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section class="recommendations" id="recommendations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Recomendaciones para Amigos y Aliados</h2>
+                <p>Consejos prácticos para tu seguridad y la de tu familia</p>
+            </div>
+            
+            <div class="recommendations-grid">
+                <div class="recommendation-card">
+                    <h3><i class="fas fa-first-aid"></i> Guía de Reacción en Emergencias</h3>
+                    <p>¿Qué hacer durante un terremoto u otra emergencia? Te guiamos paso a paso para que sepas cómo actuar y proteger a tu familia en situaciones críticas.</p>
+                </div>
+                
+                <div class="recommendation-card">
+                    <h3><i class="fas fa-digital-tachograph"></i> Plan de Legado Digital</h3>
+                    <p>¿Qué pasa con tus redes sociales y cuentas digitales si faltas? Te ayudamos a crear un plan para que tus seres queridos puedan gestionar tu legado digital.</p>
+                </div>
+                
+                <div class="recommendation-card">
+                    <h3><i class="fas fa-file-contract"></i> ¿Cómo leer su póliza?</h3>
+                    <p>Aprende a entender los términos clave de tu póliza de seguros, las coberturas, exclusiones y cómo aprovechar al máximo tu protección.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Seguros y Fianzas Tolivia</h3>
+                    <p>Protegiendo a las familias guatemaltecas con honestidad, confianza y compromiso desde nuestros valores familiares.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Enlaces rápidos</h3>
+                    <a href="#services">Nuestros servicios</a>
+                    <a href="#partners">Aseguradoras aliadas</a>
+                    <a href="#recommendations">Recomendaciones</a>
+                    <a href="#contact">Cotizar ahora</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contáctanos</h3>
+                    <p><i class="fas fa-phone"></i> +502 1234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@toliviaseguros.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Ciudad de Guatemala, Guatemala</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Seguros y Fianzas Tolivia. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
